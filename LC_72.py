@@ -1,3 +1,4 @@
+#先看末尾,不同就三选一
 class Solution:
     def editdistance(self,s ,t):
         """
