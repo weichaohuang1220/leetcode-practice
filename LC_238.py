@@ -1,23 +1,23 @@
-# 对于left 第一个索引还是1 其余的索引还是前缀积A；对于right 最后一个索引是1，其余索引是后缀积B。
-
-
 class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
-
         n = len(nums)
-        res = [1] * n
-
-        left = 1  # A[i+1] =A[i] * nums[i]
+        ans = [1] * n
+        # prefix sum suffix sum
+        # [1,2,3,4]
+        # part1 num part2
+        # prefix 1 1 2 6
+        # suffix 24 12 4 1
+        r = 6
+        l = 1
         for i in range(n):
-            res[i] = left
-            left *= nums[i]
+            ans[i] = l
+            l *= nums[i]
+        # completed part1 here
 
-        right = 1
+        r = 1
         for i in range(n - 1, -1, -1):
-            res[i] *= right
-            right *= nums[i]
-        return res
+            ans[i] *= r
+            r *= nums[i]
 
-
-
+        return ans
 

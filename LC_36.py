@@ -1,32 +1,43 @@
+from collections import defaultdict
 class Solution:
     def isValidSudoku(self, board: list[list[str]]) -> bool:
-        row = defaultdict(set)
-        col = defaultdict(set)
-        box = defaultdict(set)
+        """
+        rows：1:set(1,2,3,4...)
+        cols  1:set(1,2,3,4...)
+        boxes ((0,0):set(1,2,3,4...))
 
-        for r in range(9):
-            for c in range(9):
-                digit = board[r][c]
-                if digit == ".":
+        """
+        rows = defaultdict(set)
+        cols = defaultdict(set)
+        boxes = defaultdict(set)
+
+        row = len(board)
+        col = len(board[0])
+        for r in range(row):
+            for c in range(col):
+
+                if board[r][c] == ".":
                     continue
 
-                # A group consist of 3 rows and 3 cols
-                # A group is in terms of a box
-                box_row = r // 3
-                box_col = c // 3
-                box_key = (box_row, box_col)
+                box_r = r // 3
+                box_c = c // 3
+                boxes_axis = (box_r, box_c)
 
-                if digit in row[r]:
+                if board[r][c] in rows[r]:
                     return False
-                if digit in col[c]:
+                if board[r][c] in cols[c]:
                     return False
-                if digit in box[box_key]:
+                if board[r][c] in boxes[boxes_axis]:
                     return False
 
-                # pass
-                row[r].add(digit)
-                col[c].add(digit)
-                box[box_key].add(digit)
+                rows[r].add(board[r][c])
+                cols[c].add(board[r][c])
+                boxes[boxes_axis].add(board[r][c])
         return True
+
+
+
+
+
 
 
